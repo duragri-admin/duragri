@@ -2,7 +2,6 @@
 // Variables
 //-------------
 let cards = [];
-let plays = [];
 let teams =[];
 let settings = {jokers:true};
 
@@ -68,6 +67,7 @@ function startGame() {
         }
         teams.push({name:name, plays: []});
     }
+    fillTeamSelect();
     // Check joker option
     settings.jokers = document.getElementById("jokers-option").checked;
     // Change the displayed section
@@ -81,6 +81,20 @@ function startGame() {
         item.textContent = team.name;
         list.appendChild(item);
     }
+    refresh();
+}
+
+function getCurrentTeam() {
+    const index = Number(document.getElementById("team-select").value);
+    return teams[index];
+}
+
+function refresh() {
+    document.getElementById("message").textContent="";
+    const team = getCurrentTeam();
+    document.getElementById("team-title").textContent= "Scores de " + team.name;
+    displayScores(team.plays,cards);
+    fillCardSelect();
 }
 
 function addRow(tbody,values) {
@@ -113,9 +127,21 @@ function displayScores(plays,cards){
 
 }
 
+function fillTeamSelect() {
+    const select = document.getElementById("team-select");
+    select.textContent = "";
+    for (let i = 0; i < teams.length; i++) {
+        const option = document.createElement("option");
+        option.value = i;
+        option.textContent = teams[i].name;
+        select.appendChild(option);
+    }
+}
+
 function fillCardSelect(){
     // IDs of played cards
-    const history = plays.map(p => p.id);
+    const team = getCurrentTeam();
+    const history = team.plays.map(p => p.id);
     // Still playable "action" cards
     const playable = cards.filter(c => c.type === "action" && canPlay(c,history,cards));
 
@@ -131,6 +157,7 @@ function fillCardSelect(){
 }
 
 function playCard(){
+    const team = getCurrentTeam();
     // Prevent error if there is not playable card left
     const select = document.getElementById("card-select");
     if (select.value === ""){return;}
@@ -139,7 +166,7 @@ function playCard(){
     const round = Number(document.getElementById("round-select").value);
 
     // Check number of cards played in this round
-    const cardsThisRound = plays.filter(p => p.round === round).length;
+    const cardsThisRound = team.plays.filter(p => p.round === round).length;
     const message = document.getElementById("message");
     message.textContent = "";
     if (cardsThisRound >= MAX_CARDS_PER_ROUND){
@@ -148,19 +175,18 @@ function playCard(){
     }
     
     // Add played card to the list of already played cards
-    plays.push({id:id,round:round});
+    team.plays.push({id:id,round:round});
 
     // Refresh
-    displayScores(plays,cards);
-    fillCardSelect();
+    refresh();
 }
 
 function resetGame(){
-    plays = [];
+    for (const team of teams){
+        team.plays = [];
+    }
     document.getElementById("message").textContent = "";
-
-    displayScores(plays,cards);
-    fillCardSelect();
+    refresh();
 }
 
 async function start() {
@@ -168,15 +194,13 @@ async function start() {
     const data = await loadCards();
     cards = data.cartes;
 
+    document.getElementById("team-select").addEventListener("change",refresh);
     document.getElementById("play-button").addEventListener("click",playCard);
     document.getElementById("reset-button").addEventListener("click",resetGame);
     document.getElementById("team-count").addEventListener("input", renderTeamInputs);
     document.getElementById("start-button").addEventListener("click", startGame);
-    
-    renderTeamInputs();
-    fillCardSelect();
-    displayScores(plays,cards);
 
+    renderTeamInputs();
     displayCards(cards);
 }
 
