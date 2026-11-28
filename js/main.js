@@ -95,6 +95,7 @@ function refresh() {
     const team = getCurrentTeam();
     document.getElementById("team-title").textContent= "Scores de " + team.name;
     displayScores(effectivePlays(team),cards);
+    displayPlayed(team);
     fillCardSelect();
     displayRanking();
 }
@@ -146,13 +147,40 @@ function displayEvents(){
     const list = document.getElementById("events-list");
     list.textContent = "";
 
-    events.sort((a, b) => a.round - b.round);
-    for (const ev of events){
+    const sorted = [...events].sort((a, b) => a.round - b.round);
+    for (const ev of sorted){
         const card = cards.find(c => c.id === ev.id);
         const item = document.createElement("li");
         item.textContent = "Tour " + ev.round + " : " + card.id + " - " + card.titre;
         list.appendChild(item);
     }
+}
+
+function displayPlayed(team){
+    const list = document.getElementById("played-list");
+    list.textContent = "";
+
+    const sorted = [...team.plays].sort((a,b) => a.round - b.round);
+
+    for (const play of sorted){
+        const card = cards.find(c=>c.id===play.id);
+        const item = document.createElement("li");
+        item.textContent = "Tour " + play.round + " : " + card.id + " - " + card.titre;
+        list.appendChild(item);
+    }
+}
+
+function undoCard(){
+    const team = getCurrentTeam();
+    team.plays.pop();
+    refresh();
+}
+
+function undoEvent(){
+    events.pop();
+    document.getElementById("event-message").textContent="";
+    displayEvents();
+    refresh();
 }
 
 function addRow(tbody,values) {
@@ -287,6 +315,8 @@ async function start() {
     document.getElementById("event-button").addEventListener("click",addEvent);
     document.getElementById("team-count").addEventListener("input", renderTeamInputs);
     document.getElementById("start-button").addEventListener("click", startGame);
+    document.getElementById("undo-button").addEventListener("click",undoCard);
+    document.getElementById("undo-event-button").addEventListener("click",undoEvent);
 
     renderTeamInputs();
     displayCards(cards);

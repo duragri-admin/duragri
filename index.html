@@ -49,7 +49,12 @@
             </label>
             <button id="play-button">Jouer</button>
             <button id="reset-button">Recommencer</button>
+            <button id="undo-button">Annuler la dernière carte</button>
             <p id="message"></p>
+
+            <h4>Cartes jouées par cette équipe</h4>
+            <ul id="played-list"></ul>
+
 
             <!--Events-->
             <h3>Événement du tour</h3>
@@ -64,9 +69,10 @@
             </label>
             <label>Événement :<select id="event-select"></select></label>
             <button id="event-button">Ajouter l'évènement</button>
+            <button id="undo-event-button">Annuler le dernier événement</button>
             <p id="event-message"></p>
             <ul id="events-list"></ul>
-            
+
             <!--Teams ranking-->
             <h3>Classement</h3>
             <table id="ranking-table">
