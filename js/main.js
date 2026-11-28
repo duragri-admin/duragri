@@ -95,6 +95,7 @@ function refresh() {
     document.getElementById("team-title").textContent= "Scores de " + team.name;
     displayScores(team.plays,cards);
     fillCardSelect();
+    displayRanking();
 }
 
 function addRow(tbody,values) {
@@ -124,7 +125,32 @@ function displayScores(plays,cards){
             finalScore(list[i]).toFixed(2)
         ]);
     }
+}
 
+function displayRanking(){
+    // One result per team
+    const results = teams.map(team => {
+        const list = scoresByRound(team.plays,cards);
+        const last = list[list.length-1];
+        return {name:team.name, scores:last, total:finalScore(last)};
+    });
+
+    // Sort by score
+    results.sort((a,b)=>b.total-a.total);
+
+    // Fill the table
+    const tbody = document.getElementById("ranking-body");
+    tbody.textContent = "";
+    for (let i = 0; i <results.length; i++){
+        addRow(tbody,[
+            i+1,
+            results[i].name,
+            results[i].scores.environnement,
+            results[i].scores.social,
+            results[i].scores.economique,
+            results[i].total.toFixed(2)
+        ]);
+    }
 }
 
 function fillTeamSelect() {
