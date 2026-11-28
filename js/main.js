@@ -11,10 +11,37 @@ let events = [];
 //-------------
 
 const MAX_CARDS_PER_ROUND = 2;
+const SAVE_KEY = "duragri-game";
 
 //-------------
 // Functions
 //-------------
+
+function saveGame(){
+    const state = {teams:teams, events:events, settings:settings};
+    localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+}
+
+function loadGame(){
+    const text = localStorage.getItem(SAVE_KEY);
+    if (text === null) {return null;}
+    try{
+        return JSON.parse(text);
+    } catch (error){
+        return null;
+    }
+}
+
+function clearGame(){
+    localStorage.removeItem(SAVE_KEY);
+}
+
+function newGame(){
+    if (confirm("Abandonner la partie en cours ?")){
+        clearGame();
+        location.reload();
+    }
+}
 
 async function loadCards(sort=true) {
     // Load cards
@@ -60,6 +87,7 @@ function renderTeamInputs() {
 function startGame() {
     // Reset teams list
     teams = [];
+    events = [];
     // Create one team per field name
     for (const input of document.querySelectorAll(".team-name")) {
         let name = input.value.trim();
@@ -68,9 +96,13 @@ function startGame() {
         }
         teams.push({name:name, plays: []});
     }
+    settings.jokerMode = document.getElementById("jokers-option").value;
+    showGame();
+}
+
+function showGame(){
     fillTeamSelect();
     // Check joker option
-    settings.jokerMode = document.getElementById("jokers-option").value;
     document.getElementById("joker-section").hidden = settings.jokerMode === "none";
     // Change the displayed section
     document.getElementById("setup").hidden = true;
@@ -83,6 +115,8 @@ function startGame() {
         item.textContent = team.name;
         list.appendChild(item);
     }
+
+    displayEvents();
     refresh();
 }
 
@@ -101,6 +135,7 @@ function refresh() {
     fillCardSelect();
     fillJokerSelects();
     displayRanking();
+    saveGame();
 }
 
 function fillEventSelect(){
@@ -398,7 +433,6 @@ function resetGame(){
     events = [];
     document.getElementById("message").textContent="";
     document.getElementById("event-message").textContent = "";
-    document.getElementById("joker-messag").textContent = "";
     displayEvents();
     refresh();
 }
@@ -421,9 +455,24 @@ async function start() {
     document.getElementById("joker-select").addEventListener("change", fillCopySelect);
     document.getElementById("source-team-select").addEventListener("change", fillCopySelect);
     document.getElementById("round-select").addEventListener("change", fillCopySelect);
+    document.getElementById("new-game-button").addEventListener("click",newGame);
 
     renderTeamInputs();
     displayCards(cards);
+
+    const saved = loadGame();
+    if (saved !== null){
+        try{
+            teams = saved.teams;
+            events = saved.events;
+            settings = saved.settings;
+            showGame();
+        } catch (error) {
+            console.error(error);
+            clearGame();
+            location.reload();
+        }
+    }
 }
 
 
