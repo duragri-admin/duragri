@@ -46,7 +46,10 @@ function roundEffects(plays,cards,round){
     const total = {environnement : 0, social : 0, economique : 0};
     for (const play of plays) {
         // 1. Find the full info of a card based on its id
-        const card = cards.find(c=> c.id === play.id);
+        let card = cards.find(c=> c.id === play.id);
+        if (play.copyOf !== undefined){
+            card = cards.find(c=> c.id === play.copyOf);
+        }
 
         // 2. Choose effect : tour1 if the card has been played this round,
         //    tour2 if it has been played the round before
@@ -88,4 +91,15 @@ function scoresByRound(plays,cards,rounds = 5, start = 8) {
 
 function finalScore(scores) {
     return Math.cbrt(scores.economique*scores.environnement*scores.social);
+}
+
+function playedIds(plays){
+    const ids = [];
+    for (const play of plays){
+        ids.push(play.id);
+        if (play.copyOf !== undefined){
+            ids.push(play.copyOf)
+        }
+    }
+    return ids;
 }

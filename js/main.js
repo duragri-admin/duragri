@@ -117,7 +117,7 @@ function effectivePlays(team) {
     for (const ev of events) {
         const card = cards.find(c => c.id === ev.id);
         // Team cards played until this round (included)
-        const history = team.plays.filter(p => p.round <= ev.round).map(p=>p.id);
+        const history = playedIds(team.plays.filter(p => p.round <= ev.round));
         if (canPlay(card,history,cards)){
             result.push(ev);
         }
@@ -252,7 +252,7 @@ function fillTeamSelect() {
 function fillCardSelect(){
     // IDs of played cards
     const team = getCurrentTeam();
-    const history = team.plays.map(p => p.id);
+    const history = playedIds(team.plays);
     // Still playable "action" cards
     const playable = cards.filter(c => c.type === "action" && canPlay(c,history,cards));
 
