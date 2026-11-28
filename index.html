@@ -9,37 +9,53 @@
         <h1>Duragri</h1>
         <h2>Un jeu pour sensibiliser à l'agriculture durable chez les adolescents</h2>
 
-        <!--Play a card-->
-        <h3>Jouer une carte</h3>
-        <label>Tour :
-            <select id="round-select">
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-            </select>
-        </label>
-        <label>Carte :
-            <select id="card-select"></select>
-        </label>
-        <button id="play-button">Jouer</button>
-        <button id="reset-button">Recommencer</button>
-        <p id="message"></p>
-        
-        <!--Scores table-->
-        <h3>Tableau des scores</h3>
-        <table id="scores-table">
-            <thead>
-                <tr><th>Tour</th><th>Environnement</th><th>Social</th><th>Économique</th><th>Score</th></tr>
-            </thead>
-            <tbody id="scores-body"></tbody>
-        </table>
-        
-        <!--Display the list of cards-->
-        <h3>Liste des cartes</h3>
-        <ul id="cards-list"></ul>
-        
+        <section id="setup">
+            <h3>Nouvelle partie</h3>
+            <label>Nombre d'équipes :
+                <input type="number" id="team-count" min="1" max="10" value="2">
+            </label>
+            <div id="team-names"></div>
+            <label><input type="checkbox" id="jokers-option" checked> Jouer avec les jokers</label>
+            <br>
+            <button id="start-button">Commencer</button>
+        </section>
+
+        <section id="game" hidden>
+            <h3>Equipes</h3>
+            <ul id="teams-list"></ul>
+
+            <!--Play a card-->
+            <h3>Jouer une carte</h3>
+            <label>Tour :
+                <select id="round-select">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </label>
+            <label>Carte :
+                <select id="card-select"></select>
+            </label>
+            <button id="play-button">Jouer</button>
+            <button id="reset-button">Recommencer</button>
+            <p id="message"></p>
+            
+            <!--Scores table-->
+            <h3>Tableau des scores</h3>
+            <table id="scores-table">
+                <thead>
+                    <tr><th>Tour</th><th>Environnement</th><th>Social</th><th>Économique</th><th>Score</th></tr>
+                </thead>
+                <tbody id="scores-body"></tbody>
+            </table>
+
+            <!--Display the list of cards-->
+            <h3>Liste des cartes</h3>
+            <ul id="cards-list"></ul>
+        </section>
+       
         <!--Load the scripts--> 
         <script src="js/rules.js"></script>
         <script src="js/main.js"></script>

@@ -3,6 +3,8 @@
 //-------------
 let cards = [];
 let plays = [];
+let teams =[];
+let settings = {jokers:true};
 
 //-------------
 // Constants
@@ -33,6 +35,51 @@ function displayCards(cards){
         const element = document.createElement("li");
         element.textContent = card.id + " - " + card.titre;
         list.appendChild(element);
+    }
+}
+
+function renderTeamInputs() {
+    // Read number of teams
+    const count = Number(document.getElementById("team-count").value);
+    // Do nothing if number is invalid
+    if(count < 1 || Number.isNaN(count) || count > 10){return;}
+    // Empty the zone for the names
+    const container = document.getElementById("team-names");
+    container.textContent = "";
+    // Create a field per team
+    for (let i = 1; i <= count; i++) {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "team-name";
+        input.value = "Équipe " + i;
+        container.appendChild(input);
+        container.appendChild(document.createElement("br"));
+    }
+}
+
+function startGame() {
+    // Reset teams list
+    teams = [];
+    // Create one team per field name
+    for (const input of document.querySelectorAll(".team-name")) {
+        let name = input.value.trim();
+        if (name === "") {
+            name = "Équipe " + (teams.length + 1);
+        }
+        teams.push({name:name, plays: []});
+    }
+    // Check joker option
+    settings.jokers = document.getElementById("jokers-option").checked;
+    // Change the displayed section
+    document.getElementById("setup").hidden = true;
+    document.getElementById("game").hidden = false;
+    // Display the list of teams
+    const list = document.getElementById("teams-list");
+    list.textContent = "";
+    for (const team of teams) {
+        const item = document.createElement("li");
+        item.textContent = team.name;
+        list.appendChild(item);
     }
 }
 
@@ -96,7 +143,7 @@ function playCard(){
     const message = document.getElementById("message");
     message.textContent = "";
     if (cardsThisRound >= MAX_CARDS_PER_ROUND){
-        document.getElementById("message").textContent = "Maximum " + MAX_CARDS_PER_ROUND + " cartes par tour";
+        message.textContent = "Maximum " + MAX_CARDS_PER_ROUND + " cartes par tour";
         return;
     }
     
@@ -123,7 +170,10 @@ async function start() {
 
     document.getElementById("play-button").addEventListener("click",playCard);
     document.getElementById("reset-button").addEventListener("click",resetGame);
-
+    document.getElementById("team-count").addEventListener("input", renderTeamInputs);
+    document.getElementById("start-button").addEventListener("click", startGame);
+    
+    renderTeamInputs();
     fillCardSelect();
     displayScores(plays,cards);
 
