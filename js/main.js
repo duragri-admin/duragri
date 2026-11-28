@@ -3,7 +3,7 @@
 //-------------
 let cards = [];
 let teams =[];
-let settings = {jokers:true};
+let settings = {jokerMode:"one"};
 let events = [];
 
 //-------------
@@ -70,7 +70,8 @@ function startGame() {
     }
     fillTeamSelect();
     // Check joker option
-    settings.jokers = document.getElementById("jokers-option").checked;
+    settings.jokerMode = document.getElementById("jokers-option").value;
+    document.getElementById("joker-section").hidden = settings.jokerMode === "none";
     // Change the displayed section
     document.getElementById("setup").hidden = true;
     document.getElementById("game").hidden = false;
@@ -92,11 +93,13 @@ function getCurrentTeam() {
 
 function refresh() {
     document.getElementById("message").textContent="";
+    document.getElementById("joker-message").textContent="";
     const team = getCurrentTeam();
     document.getElementById("team-title").textContent= "Scores de " + team.name;
     displayScores(effectivePlays(team),cards);
     displayPlayed(team);
     fillCardSelect();
+    fillJokerSelects();
     displayRanking();
 }
 
@@ -166,6 +169,10 @@ function displayPlayed(team){
         const card = cards.find(c=>c.id===play.id);
         const item = document.createElement("li");
         item.textContent = "Tour " + play.round + " : " + card.id + " - " + card.titre;
+        if (play.copyOf !== undefined){
+            const copied = cards.find(c=>c.id===play.copyOf);
+            item.textContent += " (copie de " + copied.id + " - " + copied.titre + ")";
+        }
         list.appendChild(item);
     }
 }
@@ -267,6 +274,93 @@ function fillCardSelect(){
     }
 }
 
+function fillJokerSelects(){
+    const team = getCurrentTeam();
+    const history = playedIds(team.plays);
+
+    // Jokers that can still be played by the team
+    const jokers = cards.filter(c =>
+        c.type === "joker" &&
+        (settings.jokerMode === "unlimited" || !history.includes(c.id)) &&
+        canPlay(c, history, cards)
+    );
+
+    const jokerSelect = document.getElementById("joker-select");
+    jokerSelect.textContent = "";
+    for (const joker of jokers){
+        const option = document.createElement("option");
+        option.value = joker.id;
+        option.textContent = joker.id + " - " + joker.titre;
+        jokerSelect.appendChild(option);
+    }
+
+    // Others teams
+    const sourceSelect = document.getElementById("source-team-select");
+    sourceSelect.textContent = "";
+    for (let i = 0; i< teams.length;i++){
+        if (teams[i] !== team){
+            const option = document.createElement("option");
+            option.value = i;
+            option.textContent = teams[i].name;
+            sourceSelect.appendChild(option);
+        }
+    }
+
+    // Duplicable cards
+    fillCopySelect();
+}
+
+function fillCopySelect(){
+    const copySelect = document.getElementById("copy-select");
+    copySelect.textContent = "";
+
+    const jokerValue = document.getElementById("joker-select").value;
+    const sourceValue = document.getElementById("source-team-select").value;
+    if (jokerValue === "" || sourceValue === "") {return;}
+
+    const joker = cards.find(c => c.id === Number(jokerValue));
+    const source = teams[Number(sourceValue)];
+    const history = playedIds(getCurrentTeam().plays);
+    const round = Number(document.getElementById("round-select").value);
+    const sourceIds = source.plays.filter(p => p.round < round).map(p => p.id);
+
+    // Action cards of the same dimension than the joker, played by the copied team, and that the team can play
+    const copyable = cards.filter(c=>
+        c.type === "action" &&
+        c.dimension === joker.dimension &&
+        sourceIds.includes(c.id) &&
+        canPlay(c,history,cards)
+    );
+
+    for (const card of copyable){
+        const option = document.createElement("option");
+        option.value = card.id;
+        option.textContent = card.id + " - " + card.titre;
+        copySelect.appendChild(option);
+    }
+}
+
+function playJoker() {
+    const team = getCurrentTeam();
+    const jokerValue = document.getElementById("joker-select").value;
+    const copyValue = document.getElementById("copy-select").value;
+    const round = Number(document.getElementById("round-select").value);
+
+    const message = document.getElementById("joker-message");
+    message.textContent = "";
+    if (jokerValue === "" || copyValue ==="") {
+        message.textContent = "Choisissez un joker, une équipe et une carte à copier";
+        return;
+    }
+    if (isRoundFull(team,round)){
+        message.textContent = "Maximum " + MAX_CARDS_PER_ROUND + " cartes par tour";
+        return;
+    }
+
+    team.plays.push({id: Number(jokerValue), round:round, copyOf:Number(copyValue)});
+    refresh();
+}
+
 function playCard(){
     const team = getCurrentTeam();
     // Prevent error if there is not playable card left
@@ -277,10 +371,9 @@ function playCard(){
     const round = Number(document.getElementById("round-select").value);
 
     // Check number of cards played in this round
-    const cardsThisRound = team.plays.filter(p => p.round === round).length;
     const message = document.getElementById("message");
     message.textContent = "";
-    if (cardsThisRound >= MAX_CARDS_PER_ROUND){
+    if (isRoundFull(team,round)){
         message.textContent = "Maximum " + MAX_CARDS_PER_ROUND + " cartes par tour";
         return;
     }
@@ -292,6 +385,12 @@ function playCard(){
     refresh();
 }
 
+
+
+function isRoundFull(team, round) {
+    return team.plays.filter(p => p.round === round).length >= MAX_CARDS_PER_ROUND;
+}
+
 function resetGame(){
     for (const team of teams){
         team.plays = [];
@@ -299,6 +398,7 @@ function resetGame(){
     events = [];
     document.getElementById("message").textContent="";
     document.getElementById("event-message").textContent = "";
+    document.getElementById("joker-messag").textContent = "";
     displayEvents();
     refresh();
 }
@@ -317,6 +417,10 @@ async function start() {
     document.getElementById("start-button").addEventListener("click", startGame);
     document.getElementById("undo-button").addEventListener("click",undoCard);
     document.getElementById("undo-event-button").addEventListener("click",undoEvent);
+    document.getElementById("joker-button").addEventListener("click", playJoker);
+    document.getElementById("joker-select").addEventListener("change", fillCopySelect);
+    document.getElementById("source-team-select").addEventListener("change", fillCopySelect);
+    document.getElementById("round-select").addEventListener("change", fillCopySelect);
 
     renderTeamInputs();
     displayCards(cards);

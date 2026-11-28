@@ -15,7 +15,13 @@
                 <input type="number" id="team-count" min="1" max="10" value="2">
             </label>
             <div id="team-names"></div>
-            <label><input type="checkbox" id="jokers-option" checked> Jouer avec les jokers</label>
+            <label>Jokers :
+                <select id="jokers-option">
+                    <option value="none">Sans joker</option>
+                    <option value="one">Un joker par catégorie</option>
+                    <option value="unlimited">Jokers illimités</option>
+                </select>
+            </label>
             <br>
             <button id="start-button">Commencer</button>
         </section>
@@ -55,6 +61,14 @@
             <h4>Cartes jouées par cette équipe</h4>
             <ul id="played-list"></ul>
 
+            <div id="joker-section">
+                <h4>Jouer un joker (au tour sélectionné plus haut)</h4>
+                <label>Joker : <select id="joker-select"></select></label>
+                <label>Copier l'équipe : <select id="source-team-select"></select></label>
+                <label>Carte copiée : <select id="copy-select"></select></label>
+                <button id="joker-button">Jouer le joker</button>
+                <p id="joker-message"></p>
+            </div>
 
             <!--Events-->
             <h3>Événement du tour</h3>
