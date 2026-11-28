@@ -4,6 +4,7 @@
 let cards = [];
 let teams =[];
 let settings = {jokers:true};
+let events = [];
 
 //-------------
 // Constants
@@ -93,9 +94,65 @@ function refresh() {
     document.getElementById("message").textContent="";
     const team = getCurrentTeam();
     document.getElementById("team-title").textContent= "Scores de " + team.name;
-    displayScores(team.plays,cards);
+    displayScores(effectivePlays(team),cards);
     fillCardSelect();
     displayRanking();
+}
+
+function fillEventSelect(){
+    const eventCards = cards.filter(c => c.type === "atout" || c.type === "contrainte");
+    const select = document.getElementById("event-select");
+    select.textContent = "";
+    for (const card of eventCards) {
+        const option = document.createElement("option");
+        option.value = card.id;
+        option.textContent = card.id + " - "+ card.titre;
+        select.appendChild(option);
+    }
+}
+
+function effectivePlays(team) {
+    const result =[...team.plays];
+    for (const ev of events) {
+        const card = cards.find(c => c.id === ev.id);
+        // Team cards played until this round (included)
+        const history = team.plays.filter(p => p.round <= ev.round).map(p=>p.id);
+        if (canPlay(card,history,cards)){
+            result.push(ev);
+        }
+    }
+    return result;
+}
+
+function addEvent(){
+    const select = document.getElementById("event-select");
+    if (select.value === ""){return;}
+    const id = Number(select.value);
+    const round = Number(document.getElementById("event-round-select").value);
+
+    const message = document.getElementById("event-message");
+    message.textContent = "";
+    if (events.some(ev => ev.round === round)){
+        message.textContent = "Il y a déjà un événement pour ce tour";
+        return;
+    }
+
+    events.push({id:id,round:round});
+    displayEvents();
+    refresh();
+}
+
+function displayEvents(){
+    const list = document.getElementById("events-list");
+    list.textContent = "";
+
+    events.sort((a, b) => a.round - b.round);
+    for (const ev of events){
+        const card = cards.find(c => c.id === ev.id);
+        const item = document.createElement("li");
+        item.textContent = "Tour " + ev.round + " : " + card.id + " - " + card.titre;
+        list.appendChild(item);
+    }
 }
 
 function addRow(tbody,values) {
@@ -130,7 +187,7 @@ function displayScores(plays,cards){
 function displayRanking(){
     // One result per team
     const results = teams.map(team => {
-        const list = scoresByRound(team.plays,cards);
+        const list = scoresByRound(effectivePlays(team),cards);
         const last = list[list.length-1];
         return {name:team.name, scores:last, total:finalScore(last)};
     });
@@ -211,7 +268,10 @@ function resetGame(){
     for (const team of teams){
         team.plays = [];
     }
-    document.getElementById("message").textContent = "";
+    events = [];
+    document.getElementById("message").textContent="";
+    document.getElementById("event-message").textContent = "";
+    displayEvents();
     refresh();
 }
 
@@ -219,10 +279,12 @@ async function start() {
     // Load and display the card titles
     const data = await loadCards();
     cards = data.cartes;
-
+    fillEventSelect();
+    
     document.getElementById("team-select").addEventListener("change",refresh);
     document.getElementById("play-button").addEventListener("click",playCard);
     document.getElementById("reset-button").addEventListener("click",resetGame);
+    document.getElementById("event-button").addEventListener("click",addEvent);
     document.getElementById("team-count").addEventListener("input", renderTeamInputs);
     document.getElementById("start-button").addEventListener("click", startGame);
 
