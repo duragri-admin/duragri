@@ -4,6 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Duragri</title>
+        <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
         <h1>Duragri</h1>
@@ -27,80 +28,115 @@
         </section>
 
         <section id="game" hidden>
-            <h3>Équipes</h3>
-            <ul id="teams-list"></ul>
 
-            <!--Play a card-->
-            <h3>Jouer une carte</h3>
-            <label>Équipe : <select id="team-select"></select></label>
-            <h4 id="team-title"></h4>
-            <table id="scores-table">
-                <thead>
-                    <tr><th>Tour</th><th>Environnement</th><th>Social</th><th>Économique</th><th>Score</th></tr>
-                </thead>
-                <tbody id="scores-body"></tbody>
-            </table>
-            <br>
-            <label>Tour :
-                <select id="round-select">
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                </select>
-            </label>
-            <label>Carte :
-                <select id="card-select"></select>
-            </label>
-            <button id="play-button">Jouer</button>
-            <button id="reset-button">Recommencer</button>
-            <button id="undo-button">Annuler la dernière carte</button>
-            <button id="new-game-button">Nouvelle partie</button>
-    
-            <p id="message"></p>
-
-            <h4>Cartes jouées par cette équipe</h4>
-            <ul id="played-list"></ul>
-
-            <div id="joker-section">
-                <h4>Jouer un joker (au tour sélectionné plus haut)</h4>
-                <label>Joker : <select id="joker-select"></select></label>
-                <label>Copier l'équipe : <select id="source-team-select"></select></label>
-                <label>Carte copiée : <select id="copy-select"></select></label>
-                <button id="joker-button">Jouer le joker</button>
-                <p id="joker-message"></p>
+            <!-- Upper panel : teams-->
+            <div class="panel">
+                <h3>Équipes</h3>
+                <ul id="teams-list"></ul>
+                <div class="row">
+                    <label>Équipe qui joue : <select id="team-select"></select></label>
+                    <button id="new-game-button">Nouvelle partie</button>
+                    <button id="reset-button">Recommencer</button>
+                </div>
             </div>
 
-            <!--Events-->
-            <h3>Événement du tour</h3>
-            <label>Tour :
-                <select id="event-round-select">
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                </select>
-            </label>
-            <label>Événement :<select id="event-select"></select></label>
-            <button id="event-button">Ajouter l'évènement</button>
-            <button id="undo-event-button">Annuler le dernier événement</button>
-            <p id="event-message"></p>
-            <ul id="events-list"></ul>
+            <div class="layout">
 
-            <!--Teams ranking-->
-            <h3>Classement</h3>
-            <table id="ranking-table">
-                <thead>
-                    <tr><th>#</th><th>Équipe</th><th>Environnement</th><th>Social</th><th>Économique</th><th>Score</th></tr>
-                </thead>
-                <tbody id="ranking-body"></tbody>
-            </table>
+                <!-- Left column : play-->
+                 <div class="column">
+                    <div class="panel">
+                        <h3>Jouer une carte</h3>
+                        <div class="row">
+                            <label>Tour :
+                                <select id="round-select">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </select>
+                            </label>
+                            <label>Carte :
+                                <select id="card-select"></select>
+                            </label>
+                        </div>
+                        <div class="row">
+                            <button id="play-button">Jouer</button>
+                            <button id="undo-button">Annuler la dernière carte</button>
+                        </div>
+                        <p id="message"></p>
 
-            <!--Display the list of cards-->
-            <h3>Liste des cartes</h3>
-            <ul id="cards-list"></ul>
+                        <div id="joker-section">
+                            <div class="row">
+                                <label>Joker : <select id="joker-select"></select></label>
+                                <label>Copier l'équipe : <select id="source-team-select"></select></label>
+                                <label>Carte copiée : <select id="copy-select"></select></label>
+                            </div>
+                            <button id="joker-button">Jouer le joker</button>
+                            <p id="joker-message"></p>
+                        </div>
+
+                        <h4>Cartes jouées par cette équipe</h4>
+                        <ul id="played-list"></ul>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Événement du tour</h3>
+                        <div class="row">
+                            <label>Tour :
+                                <select id="event-round-select">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </select>
+                            </label>
+                            <label>Événement :<select id="event-select"></select></label>
+                            <button id="event-button">Ajouter l'événement</button>
+                            <button id="undo-event-button">Annuler le dernier événement</button>
+                        </div>
+                        <p id="event-message"></p>
+                        <ul id="events-list"></ul>
+                    </div>
+                </div>
+            
+
+                <!-- Right column : results -->
+                <div class="column">
+                    <div class="panel">
+                        <h4 id="team-title"></h4>
+                        <div class="table-wrap">
+                            <table id="scores-table">
+                                <thead>
+                                    <tr><th>Tour</th><th>Environnement</th><th>Social</th><th>Économique</th><th>Score</th></tr>
+                                </thead>
+                                <tbody id="scores-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Classement</h3>
+                        <div class="table-wrap">
+                            <table id="ranking-table">
+                                <thead>
+                                    <tr><th>#</th><th>Équipe</th><th>Environnement</th><th>Social</th><th>Économique</th><th>Score</th></tr>
+                                </thead>
+                                <tbody id="ranking-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <details class="panel">
+                <summary>Liste des cartes</summary>
+                <ul id="cards-list"></ul>
+            </details>
+
+            
         </section>
        
         <!--Load the scripts--> 

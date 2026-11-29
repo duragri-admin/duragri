@@ -190,6 +190,10 @@ function displayEvents(){
         const card = cards.find(c => c.id === ev.id);
         const item = document.createElement("li");
         item.textContent = "Tour " + ev.round + " : " + card.id + " - " + card.titre;
+        if (card.effet_special !== undefined){
+            item.textContent += " - " + card.effet_special;
+        }
+        item.title = card.definition;
         list.appendChild(item);
     }
 }

@@ -1,0 +1,92 @@
+/* --- Color pallet ---*/
+:root {
+    --dark-green: #2f5d3a;
+    --green: #4c8c4a;
+    --background: #f5f3ec;
+    --text: #222222;
+    --border: #d6d2c4;
+    --white: #ffffff;
+    --red: #cc0000;
+}
+
+/* --- Page ---*/
+body {
+    font-family: Georgia,serif;
+    background: var(--background);
+    color: var(--text);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+    line-height: 1.5;
+}
+
+h1 {color: var(--dark-green); margin-bottom: 0;}
+h2 {font-size: 1.1rem; font-weight: normal; margin-top:0.25rem;}
+h3 {color: var(--dark-green);}
+
+/* --- Every section is a white pane---*/
+section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* --- Tables ---*/
+table { border-collapse: collapse; width: 100%;}
+th, td {border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: center;}
+th { background: var(--dark-green); color: var(--white);}
+tbody tr:nth-child(even) {background: var(--background);}
+
+/* --- Forms ---*/
+button {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 0.9rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
+button:hover {background: var(--dark-green);}
+select, input {font-size: 1rem; padding: 0.3rem;}
+label {margin-right: 1rem;}
+
+/* --- An element with the “hidden” attribute must remain hidden, even if a rule sets its “display” property ---*/
+[hidden] {display: none !important;}
+
+/* --- Error message ---*/
+#message, #event-message, #joker-message {color: var(--red); font-weight: b;}
+
+/* --- Panel: same appearance as the sections --- */
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* --- The game section no longer has its own frame; instead, the panels have their own frames --- */
+#game {background: none; border: none; padding:0;}
+
+/* --- A row of labels and buttons --- */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* --- One column on a phone, two on a large screen --- */
+.layout {display: grid; grid-template-columns: 1fr;gap: 0.1rem;}
+@media (min-width: 800px){
+    .layout {grid-template-columns: 1fr 1fr;}
+}
+
+/* --- Tables that scroll if they are too wide --- */
+.table-wrap { overflow-x: auto;}
+
+summary { cursor: pointer; font-weight: bold; color: var(--dark-green);}
