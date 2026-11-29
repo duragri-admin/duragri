@@ -24,7 +24,7 @@
             "exclusions" : [11],
             "justification" : {
                 "environnement":"Neutre",
-                "social":"Amélioration de la charge de travail, du temps de repos et de la qualité de vie de l'exploitant; renforcement de l'emploi local et de l'attractivié de l'exploitation",
+                "social":"Amélioration de la charge de travail, du temps de repos et de la qualité de vie de l'exploitant; renforcement de l'emploi local et de l'attractivité de l'exploitation",
                 "economique":"Hausse des charges fixes, entrainant une pression sur la rentabilité MAIS peut devenir neutre ou positif si la main d'oeuvre permet d'augmenter la productivité"
             }
         },
@@ -73,7 +73,7 @@
             "justification" : {
                 "environnement":"Réduction des distances de transport (moindre empreinte carbone)",
                 "social":"Renforcement du lien avec les consommateurs et le territoire, amélioration de l'image de l'agriculture, de la transparence et de la confiance avec la société",
-                "economique":"Investissemens en temps et en organisation (mise en place, logistique, communication) mais meilleure valeur ajoutée par produit, sécurisation des débouchés et réduction de la dépendance aux intermédiaires"
+                "economique":"Investissements en temps et en organisation (mise en place, logistique, communication) mais meilleure valeur ajoutée par produit, sécurisation des débouchés et réduction de la dépendance aux intermédiaires"
             }
         },
         {
@@ -81,7 +81,7 @@
             "type" : "action",
             "dimension" : "social",
             "titre" : "Rejoindre une coopérative d'achats d'intrants",
-            "definition" : "Vous décidez de vous associer avec d'autres agriculteurs pour acheter ensemble vos intrants (engrais, pesticides, …). Cela vous permet d'avoir plus de poids dans les négociations et d'ainsi diminuer les prix d'achats.",
+            "definition" : "Vous décidez de vous associer avec d'autres agriculteurs pour acheter ensemble vos intrants (engrais, pesticides, …). Cela vous permet d'avoir plus de poids dans les négociations et d'ainsi diminuer les prix d'achat.",
             "effets" : {
                 "tour1" : {"environnement":0,"social":2,"economique":2}
             },
@@ -149,7 +149,7 @@
             "justification" : {
                 "environnement":"Encourage une amélioration des pratiques pour être cohérent avec la vocation éducative",
                 "social":"Renforce le lien social, améliore l'image de l'exploitation",
-                "economique":"Demande des investissements et du temps mais créé un revenu complémentaire stable et moins dépendant des marchés agricoles"
+                "economique":"Demande des investissements et du temps mais crée un revenu complémentaire stable et moins dépendant des marchés agricoles"
             }
         },
         {
@@ -172,7 +172,7 @@
             "type" : "action",
             "dimension" : "social",
             "titre" : "Faire appel au service de remplacement",
-            "definition" : "Service vous remplacant temporairement sur votre ferme en cas de maladie. Vous pouvez aussi y avoir recours (payant) pour partir en vacances.",
+            "definition" : "Service vous remplaçant temporairement sur votre ferme en cas de maladie. Vous pouvez aussi y avoir recours (payant) pour partir en vacances.",
             "effets" : {
                 "tour1" : {"environnement":0,"social":2,"economique":-1}
             },
@@ -258,7 +258,7 @@
             "justification" : {
                 "environnement":"Réduction du lessivage de l'azote, limitation de l'érosion, amélioration de la structure du sol, augmentation de la matière organique, contribution à la biodiversité fonctionnelle",
                 "social":"Valorisation de l'image environnementale",
-                "economique":"Coûts supplémentaires mais amélioration de la fertilité, rédution des pertes d'azote, meilleure résilience des cultures"
+                "economique":"Coûts supplémentaires mais amélioration de la fertilité, réduction des pertes d'azote, meilleure résilience des cultures"
             }
         },
         {
@@ -274,7 +274,7 @@
             "justification" : {
                 "environnement":"Cahier des charges pouvant exiger des pratiques plus durables (réduction d'intrants, respect sols, …)",
                 "social":"Reconnaissance accrue de l'exploitation, renforce le lien avec les consommateurs, valorisation d'un patrimoine technique, amélioration de l'image",
-                "economique":"Coûts adminstratifs et mise en oeuvre  mais meilleure valorisation des produits, différenciation sur le marché"
+                "economique":"Coûts administratifs et mise en oeuvre mais meilleure valorisation des produits, différenciation sur le marché"
             }
         },
         {
@@ -289,7 +289,7 @@
             },
             "justification" : {
                 "environnement":"Statu quo en termes de pratiques",
-                "social":"Augmentation de la charge de travail mais peu justifier l'emploi d'un salarié",
+                "social":"Augmentation de la charge de travail mais peut justifier l'emploi d'un salarié",
                 "economique":"Coût d'achat de terrain agricole très élevé par rapport à la marge brute annuelle"
             }
         },
@@ -363,7 +363,7 @@
             "type" : "action",
             "dimension" : "economique",
             "titre" : "Utilisation des phytos à dose pleine",
-            "definition" : "Les produits phytopharmaceutiques sont utilisés pour protéger les plantes des maladies. La législation définie les quantités maximales. Vous décidez donc d'appliquer ces quantités maximales afin de vous assurer la plus grande protection des plantes en suivant une logique économique.",
+            "definition" : "Les produits phytopharmaceutiques sont utilisés pour protéger les plantes des maladies. La législation définit les quantités maximales. Vous décidez donc d'appliquer ces quantités maximales afin de vous assurer la plus grande protection des plantes en suivant une logique économique.",
             "effets" : {
                 "tour1" : {"environnement":-2,"social":0,"economique":1}
             },
@@ -386,7 +386,7 @@
             "exclusions" : [42],
             "justification" : {
                 "environnement":"Fertilisation organique, diversité paysagère et des rotations, restauration de prairies permanentes et introduction de prairies temporaires, stockage de carbone, réduction de l'érosion",
-                "social":"Effets sur les paysages, paturâge des animaux",
+                "social":"Effets sur les paysages, pâturage des animaux",
                 "economique":"Investissements de départ, diversification des revenus, résilience économique (moindre dépendance au marché des intrants)"
             }
         },
@@ -412,7 +412,7 @@
             "type" : "action",
             "dimension" : "environnement",
             "titre" : "Introduction de l'Agroforesterie",
-            "definition" : "Vous choississez de vous lancer dans l'Agrogoresterie. Vous plantez des bandes de haies et d'arbres au milieu de vos champs. A court terme, cela représente un manque à gagner, mais à long terme, vous gagnerez en résilience et pourrez même revendre le bois.",
+            "definition" : "Vous choisissez de vous lancer dans l'Agroforesterie. Vous plantez des bandes de haies et d'arbres au milieu de vos champs. A court terme, cela représente un manque à gagner, mais à long terme, vous gagnerez en résilience et pourrez même revendre le bois.",
             "effets" : {
                 "tour1" : {"environnement":1,"social":1,"economique":-1},
                 "tour2" : {"environnement":1,"social":0,"economique":2}
@@ -421,7 +421,7 @@
             "justification" : {
                 "environnement":"Augmentation de la biodiversité fonctionnelle, stockage de carbone, augmentation de la résilience, amélioration de la qualité de l'eau, diminution de la pression en maladie",
                 "social":"Effets sur le paysage, perception positive par la société",
-                "economique":"Coûts d'implantation, diversification des revenus, amélioration de la résistance face aux aléas climatiques, potentiel accès à des lables, primes ou filières spécifiques"
+                "economique":"Coûts d'implantation, diversification des revenus, amélioration de la résistance face aux aléas climatiques, potentiel accès à des labels, primes ou filières spécifiques"
             }
         },
         {
@@ -429,7 +429,7 @@
             "type" : "action",
             "dimension" : "environnement",
             "titre" : "Achat d'un semoir de semis direct",
-            "definition" : "Le semoir de semis direct permet de semer sans travail du sol (labour ou autre). Ce semoir a un coût important à l'achat mais protége le sol et réduit le travail mécanique.",
+            "definition" : "Le semoir de semis direct permet de semer sans travail du sol (labour ou autre). Ce semoir a un coût important à l'achat mais protège le sol et réduit le travail mécanique.",
             "effets" : {
                 "tour1" : {"environnement":1,"social":0,"economique":-1},
                 "tour2" : {"environnement":0,"social":0,"economique":2}
@@ -446,7 +446,7 @@
             "type" : "action",
             "dimension" : "environnement",
             "titre" : "Nouvel outil pour travail du sol simplifié (TCS)",
-            "definition" : "Au moment de renouveller votre équipement, vous décidez d'opter pour un outil vous permettant de limiter l'impact de cet outil sur le sol.",
+            "definition" : "Au moment de renouveler votre équipement, vous décidez d'opter pour un outil vous permettant de limiter l'impact de cet outil sur le sol.",
             "effets" : {
                 "tour1" : {"environnement":2,"social":0,"economique":1}
             },
@@ -577,8 +577,8 @@
             "id" :53,
             "type" : "action",
             "dimension" : "environnement",
-            "titre" : "Cultures associés",
-            "definition" : "Vous décidez de faire pousser plusieurs plantes différentes sur le même champ au même moment (par exemple céréales + légumineuses). Ces cultures vont avoir des bénéfiques l'une sur l'autre.",
+            "titre" : "Cultures associées",
+            "definition" : "Vous décidez de faire pousser plusieurs plantes différentes sur le même champ au même moment (par exemple céréales + légumineuses). Ces cultures vont avoir des effets bénéfiques l'une sur l'autre.",
             "effets" : {
                 "tour1" : {"environnement":1,"social":1,"economique":0}
             },
@@ -592,7 +592,7 @@
         {
             "id" :101,
             "type" : "contrainte",
-            "titre" : "Epizootie bovine",
+            "titre" : "Épizootie bovine",
             "definition" : "Une maladie soudaine touche les bovins de la région. Ceux-ci sont malades et leur production diminue.",
             "effets" : {
                 "tour1" : {"environnement":0,"social":-2,"economique":-3}
@@ -607,7 +607,7 @@
         {
             "id" :102,
             "type" : "contrainte",
-            "titre" : "Epidémie sur votre culture principale",
+            "titre" : "Épidémie sur votre culture principale",
             "definition" : "Une nouvelle maladie est arrivée dans la région. Celle-ci ravage votre culture principale, elle est détruite.",
             "effets" : {
                 "tour1" : {"environnement":-1,"social":-1,"economique":-3}
@@ -664,7 +664,7 @@
                 "tour1" : {"environnement":1,"social":1,"economique":2}
             },
             "justification" : {
-                "environnement":"Croissance accrue des cultures et autres mesures agro-environnementales, vigeur accrue des cultures, diminution de la pression en maladies",
+                "environnement":"Croissance accrue des cultures et autres mesures agro-environnementales, vigueur accrue des cultures, diminution de la pression en maladies",
                 "social":"Diminution du stress de l'agriculteur, sentiment de réussite",
                 "economique":"Augmentation des rendements, hausse du revenu, augmentation de la capacité d'investissements"
             }
@@ -686,8 +686,8 @@
         {
             "id" :204,
             "type" : "atout",
-            "titre" : "Héritage innatendu",
-            "definition" : "Quel surprise de recevoir ce courrier du notaire t’annonçant l’héritage de dix hectares ! Tu ne t’y attendais pas. Mais qui était cette fameuse tante Astrid ?",
+            "titre" : "Héritage inattendu",
+            "definition" : "Quelle surprise de recevoir ce courrier du notaire t’annonçant l’héritage de dix hectares ! Tu ne t’y attendais pas. Mais qui était cette fameuse tante Astrid ?",
             "effets" : {
                 "tour1" : {"environnement":0,"social":1,"economique":2}
             },
